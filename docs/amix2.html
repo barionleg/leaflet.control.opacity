@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -96,8 +94,42 @@
 		
 	</script>
 
-        <script src="js/mockbapmonet.js"></script>
-        <script src="js/paristwindex.js"></script>
+		<script type="text/javascript">
+
+		var point1 = L.latLng(48.94028549073798, 2.174218750000008),
+		    point2 = L.latLng(48.94028549073798, 2.52578125000000761),
+		    point3 = L.latLng(48.75955141507244, 2.174218750000008);
+		
+	
+		var	bounds = new L.LatLngBounds(point1, point2).extend(point3);
+
+		map.fitBounds(bounds);
+
+		var overlay = L.imageOverlay.rotated("./src/img/28oomcsira.png", point1, point2, point3, {
+			opacity: 0.9,
+			interactive: true,
+		});
+		
+		
+// 		var c = overlay.getCanvas2DContext()
+		
+		map.addLayer(overlay);
+
+		overlay.on('dblclick',function (e) {
+			console.log('Double click on image.');
+			e.stop();
+		});
+
+		overlay.on('click',function (e) {
+			console.log('Click on image.');
+		});
+
+		function setOverlayOpacity(opacity) {
+			overlay.setOpacity(opacity);
+		}
+		
+	</script>
+
 
 	<div>
 	Overlay opacity:
