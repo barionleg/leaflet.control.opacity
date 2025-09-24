@@ -13,7 +13,9 @@ Browser Support
 
 <br>
 
-## Usage  
+## Usage  : https://barionleg.github.io/leaflet.control.opacity/abindex.html
+
+try other .html files too from docs
 
 ![Leaflet.Control.Opacity](./img/img_01.gif)
 
