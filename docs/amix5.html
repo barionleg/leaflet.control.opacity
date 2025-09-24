@@ -29,15 +29,15 @@
     
     }).addTo(map); 
     
-        var point1 = L.latLng(49.11579, 36.91683), 
+        var point1 = L.latLng(49.05618333333333, 36.62085277777778), 
         
-        point2 = L.latLng(49.11579, 50.502891), 
+        point2 = L.latLng(49.05618333333333, 51.136275), 
       
-        point3 = L.latLng(36.243604, 36.91683); 
+        point3 = L.latLng(36.31321111111111, 36.62085277777778); 
     
     var bounds = new L.LatLngBounds(point1, point2).extend(point3); map.fitBounds(bounds); 
     
-    var overlay = L.imageOverlay.rotated("./ISOCAUNUC_SI_975kb_R57.56_cr-min.png", point1, point2, point3, { 
+    var overlay = L.imageOverlay.rotated("./ISOCAUNUC_SI_20250924_2029-1-min.png", point1, point2, point3, { 
       
       opacity: 0.5, 
       
