@@ -7,14 +7,15 @@
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<!-- Search box css -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet-geosearch@3.1.0/dist/geosearch.css"/>
+	<link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
 	<!-- end of Search box css -->
 	<link rel="stylesheet" href="style.css" />
   <link href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" rel="stylesheet" />
   <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 	<script src="./Leaflet.ImageOverlay.Rotated.js"></script>
 <!-- Search box js -->
-<script src="https://unpkg.com/leaflet-geosearch@3.1.0/dist/bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+
 	<!-- end of Search box js -->
 
 	
@@ -75,17 +76,7 @@
 
 	<!-- search box items -->
 	<script>
-//Creates the attribution box at the top bottom right of map. 
-	
-	const provider = new window.GeoSearch.OpenStreetMapProvider(); 
-	const search = new GeoSearch.GeoSearchControl({ 
-	provider: provider, style: 'bar', 
-	updateMap: true, 
-	autoClose: true, }); 
-	
-	// Include the search box with usefull params. Autoclose and updateMap in my case. Provider is a compulsory parameter.
 
-	</script>
 
 	<!-- end of search box item-->
 
@@ -113,6 +104,25 @@
 			interactive: true,
 			attribution: "нიsтОЯRµ©Å₾ d'building plan &copy; <a href='https://ecohomica.rf.gd'>finstituto Geogdráficor н²ОтыonнaluRი de EиspañA</a>"
 		});
+
+		// search box item
+
+		new L.Control.Geocoder().addTo(map);
+
+		var geocoder = L.Control.geocoder({
+  defaultMarkGeocode: false
+})
+  .on('markgeocode', function (e) {
+    var bbox = e.geocode.bbox;
+    var poly = new L.Polygon([
+      bbox.getSouthEast(),
+      bbox.getNorthEast(),
+      bbox.getNorthWest(),
+      bbox.getSouthWest()
+    ]).addTo(map);
+    map.fitBounds(poly.getBounds());
+  })
+  .addTo(map);
 		
 		
 // 		var c = overlay.getCanvas2DContext()
