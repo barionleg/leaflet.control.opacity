@@ -111,7 +111,17 @@
 		}
 		
 	</script>-->
+           <script>
+     $(document).ready(function () {
+       
+        var searchboxControl=createSearchboxControl();
+        var control = new searchboxControl({
+            sidebarTitleText: 'Header',
 
+        map.addControl(control);
+    });
+
+    </script>
 		<script type="text/javascript">
 	    
 		var point1 = L.latLng(55.74972397348254, 37.60379791259766),
@@ -197,17 +207,7 @@
 	<button onclick='setOverlayOpacity(0.8)'>80%</button>
 	<button onclick='setOverlayOpacity(0.9)'>90%</button>
 	</div>
-           <script>
-     $(document).ready(function () {
-       
-        var searchboxControl=createSearchboxControl();
-        var control = new searchboxControl({
-            sidebarTitleText: 'Header',
 
-        map.addControl(control);
-    });
-
-    </script>
 </div>
 </body>
 </html>
