@@ -54,6 +54,27 @@
       attribution: "нიsтОЯRµ©Å₾ d'building plan &copy; <a href='https://ecohomica.rf.gd'>finstituto Geogdráficor н²ОтыonнaluRი de EиspañA</a>" 
     
     }); 
+
+	  		// search box item
+
+		new L.Control.Geocoder().addTo(map);
+
+		var geocoder = L.Control.geocoder({
+  defaultMarkGeocode: false
+})
+  .on('markgeocode', function (e) {
+    var bbox = e.geocode.bbox;
+    var poly = new L.Polygon([
+      bbox.getSouthEast(),
+      bbox.getNorthEast(),
+      bbox.getNorthWest(),
+      bbox.getSouthWest()
+    ]).addTo(map);
+    map.fitBounds(poly.getBounds());
+  })
+  .addTo(map);
+
+		// end of search box item 
     
     // var c = overlay.getCanvas2DContext() 
     
@@ -74,11 +95,7 @@
   
   </script>
 
-	<!-- search box items -->
-	<script>
 
-
-	<!-- end of search box item-->
 
 	<!--<script type="text/javascript">
 	
@@ -105,25 +122,7 @@
 			attribution: "нიsтОЯRµ©Å₾ d'building plan &copy; <a href='https://ecohomica.rf.gd'>finstituto Geogdráficor н²ОтыonнaluRი de EиspañA</a>"
 		});
 
-		// search box item
-
-		new L.Control.Geocoder().addTo(map);
-
-		var geocoder = L.Control.geocoder({
-  defaultMarkGeocode: false
-})
-  .on('markgeocode', function (e) {
-    var bbox = e.geocode.bbox;
-    var poly = new L.Polygon([
-      bbox.getSouthEast(),
-      bbox.getNorthEast(),
-      bbox.getNorthWest(),
-      bbox.getSouthWest()
-    ]).addTo(map);
-    map.fitBounds(poly.getBounds());
-  })
-  .addTo(map);
-		
+	
 		
 // 		var c = overlay.getCanvas2DContext()
 		
