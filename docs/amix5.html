@@ -6,11 +6,18 @@
 	<title>Leaflet dibm pÅÄgæ</title>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- Search box css -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet-geosearch@3.1.0/dist/geosearch.css"/>
+	<!-- end of Search box css -->
 	<link rel="stylesheet" href="style.css" />
   <link href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" rel="stylesheet" />
   <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 	<script src="./Leaflet.ImageOverlay.Rotated.js"></script>
+<!-- Search box js -->
+<script src="https://unpkg.com/leaflet-geosearch@3.1.0/dist/bundle.min.js"></script>
+	<!-- end of Search box js -->
 
+	
 </head>
 <body>
 	<div id="map"></div>
@@ -65,6 +72,22 @@
     } 
   
   </script>
+
+	<!-- search box items -->
+	<script>
+//Creates the attribution box at the top bottom right of map. 
+	
+	const provider = new window.GeoSearch.OpenStreetMapProvider(); 
+	const search = new GeoSearch.GeoSearchControl({ 
+	provider: provider, style: 'bar', 
+	updateMap: true, 
+	autoClose: true, }); 
+	
+	// Include the search box with usefull params. Autoclose and updateMap in my case. Provider is a compulsory parameter.
+
+	</script>
+
+	<!-- end of search box item-->
 
 	<!--<script type="text/javascript">
 	
