@@ -57,10 +57,10 @@
 
 	  		// search box item
 
-		new L.Control.Geocoder().addTo(map);
+	//	new L.Control.Geocoder().addTo(map);
 
 		var geocoder = L.Control.geocoder({
-  defaultMarkGeocode: false
+  defaultMarkGeocode: true
 })
   .on('markgeocode', function (e) {
     var bbox = e.geocode.bbox;
