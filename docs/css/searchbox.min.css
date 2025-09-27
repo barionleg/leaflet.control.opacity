@@ -1,9 +1,9 @@
 #controlbox {
     position: absolute;
-    left: 0;
+    right: 0;
     margin: 16px;
     top: 0;
-    transition: left .5s;
+    transition: right .5s;
     -webkit-transform: translateX(0);
     transform: translateX(0);
     transition-property: -webkit-transform, transform, visibility, opacity;
