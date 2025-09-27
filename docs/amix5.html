@@ -57,26 +57,12 @@
 
 	  		// search box items
 
-	//	new L.Control.Geocoder().addTo(map);
-
-	  // or:
+		new L.Control.Geocoder().addTo(map);
 
 		var geocoder = L.Control.geocoder({
   defaultMarkGeocode: false
 })
- .on('markgeocode', 
-	 function (e) {  
-		 var bbox = e.geocode.bbox;  
-		 var poly = new L.Polygon([  
-			 bbox.getSouthEast(),  
-			 bbox.getNorthEast(),  
-			 bbox.getNorthWest(),  
-             bbox.getSouthWest()  
-		 ])
-			 .addTo(map);  
-	map.fitBounds(poly.getBounds());  
-	 })  
-			.addTo(map);
+
 		// end of search box item 
     
     // var c = overlay.getCanvas2DContext() 
