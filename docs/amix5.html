@@ -55,12 +55,14 @@
     
     }); 
 
-	  		// search box item
+	  		// search box items
 
 	//	new L.Control.Geocoder().addTo(map);
 
+	  // or:
+
 		var geocoder = L.Control.geocoder({
-  defaultMarkGeocode: true
+  defaultMarkGeocode: false
 })
   .on('markgeocode', function (e) {
     var bbox = e.geocode.bbox;
