@@ -20,7 +20,7 @@
 
 		var positron = L.tileLayer('https://tile.mierune.co.jp/mierune/{z}/{x}/{y}.png', {
 			attribution: '&copy; <a href="http://mierune.co.jp/">MEIRUNE</a> contributors, &copy; <a href="http://osm.org/copyright">OSM</a>',
-			maxNativeZoom: 18,
+			maxNativeZoom: 22,
 			maxZoom:24
 		}).addTo(map);
     
@@ -34,7 +34,7 @@
 		map.fitBounds(bounds);
 
 		var overlay = L.imageOverlay.rotated("./src/img/district_paris-hjarnvag_transparent.png", point1, point2, point3, {
-			opacity: 0.7,
+			opacity: 1.0,
 			interactive: true,
 			attribution: " PARIS TWINDEX HJÄRNVÄG <a href='https://georgien.fr'>Atelje Compositeurs de code: Georgien.fr</a>"
 		});
